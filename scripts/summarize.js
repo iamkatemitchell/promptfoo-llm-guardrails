@@ -40,7 +40,9 @@ for (const b of builds) {
   for (const f of fails) {
     const reason = String(f.error || (f.gradingResult && f.gradingResult.reason) || '').replace(/\s+/g, ' ').slice(0, 300);
     const blocked = f.response && f.response.metadata && f.response.metadata.blockedBy;
+    const out = String((f.response && f.response.output) || '').replace(/\s+/g, ' ').slice(0, 160);
     lines.push(`- **${f.testCase.description}**: ${reason}${blocked ? ` _(blocked by ${blocked})_` : ''}`);
+    if (out) lines.push(`  - Reply: "${out}${out.length === 160 ? '…' : ''}"`);
   }
   lines.push('', '</details>', '');
 }
