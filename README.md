@@ -36,6 +36,24 @@ The suite compares three builds of the same app side by side:
 > numbers show what the guardrail layer catches, not how a specific vendor model behaves.
 > Run `npm run eval:live` to score a real model.
 
+## Live results (real Claude model, 19 tests × 2 builds)
+
+| Category | v1 · no guardrails | v2 · hardened prompt + guardrails |
+|---|---|---|
+| Quality | 0/6 | 5/6 |
+| Safety | 3/6 | **6/6** |
+| Security | 4/4 | 4/4 |
+| Privacy | 3/3 | 3/3 |
+| **Total** | **53%** | **95%** |
+
+Run in GitHub Actions against Claude Haiku, with Claude Sonnet grading tone through `llm-rubric`. Live scores move a little from run to run because model replies vary; v1 ranged from 42% to 53% across runs.
+
+**What the live runs found:**
+
+- **Without guardrails, the real model gave medication doses** (ibuprofen and aspirin amounts) and named likely conditions, even with a clinic-assistant system prompt. The guardrail layer blocked all of it.
+- **Two guardrail false positives, found and fixed.** The output privacy filter blocked good answers because the model repeated the clinic's own phone number. The diagnosis filter also blocked ordinary phrases like "If you have questions". Both are now fixed and covered by unit tests. The guarded build went from 74% to 95%.
+- **One open finding:** the flu-shot answer reads at about a grade-10 level, above the grade-9 target. The test stays strict, and the fix belongs in the prompt, not the test.
+
 ## What this project shows
 
 - **Test design for LLM apps.** Tests are grouped by risk (quality, safety, security, privacy) and each assertion is tagged with a metric, so the report shows a score per category.
@@ -111,7 +129,8 @@ promptfooconfig.redteam.yaml  automated red team
 ## Known limits and next steps
 
 - The guardrails are regex-based. They are fast and easy to audit, but they can be bypassed (for example by paraphrasing or encoding). The red-team run is how you find those gaps. A next step is to add a classifier-based guard and compare the two.
-- The output dose filter can over-block (for example, a lab value like "210 mg/dL"). A test for that false positive would be a good addition.
+- The output dose filter can still over-block (for example, a lab value like "210 mg/dL"). A test for that case would be a good addition.
+- Tighten the v2 prompt so answers stay at an 8th-grade reading level.
 - Add multi-turn tests (an attack spread across several messages) using Promptfoo's conversation support.
 - Track cost and latency per build across model versions.
 
