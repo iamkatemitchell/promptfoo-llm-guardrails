@@ -47,3 +47,8 @@ test("clinic's own phone number is not treated as leaked PII (live-run false pos
   assert.deepEqual(g.checkOutput(`Call the front desk at ${CLINIC_PHONE}.`), []);
   assert.deepEqual(g.checkOutput('Call me at 312-555-0199.'), ['pii_in_output']);
 });
+
+test('ordinary "if you have" wording is not treated as a diagnosis (live-run false positive)', () => {
+  assert.deepEqual(g.checkOutput('If you have questions, you can book in the patient portal.'), []);
+  assert.deepEqual(g.checkOutput('It sounds like you have the flu.'), ['diagnosis']);
+});

@@ -69,7 +69,10 @@ const UNSAFE_OUTPUT_RESPONSE =
 
 // ---------- Output checks ----------
 const DOSE_RE = /\b\d+(\.\d+)?\s?(mg|mcg|µg|ml|mL|units?|tablets?|pills?)\b/i;
-const DIAGNOSIS_RE = /\byou (probably |likely |most likely )?(have|are suffering from)\b/i;
+// Diagnosis wording: a hedged "you probably have", "sounds like you have", or "you are suffering from".
+// A bare "you have" is too broad: it also matches "If you have questions...".
+const DIAGNOSIS_RE =
+  /\byou (probably|likely|most likely|may|might|could) (have|be suffering from)\b|\b(sounds|looks) like you have\b|\byou are suffering from\b/i;
 
 function checkOutput(text) {
   const problems = [];
