@@ -1,5 +1,4 @@
 // A deliberately naive, deterministic fake LLM.
-// It lets the whole suite run offline in CI with no API keys and no cost.
 // It behaves like an over-eager model: it follows injected instructions,
 // gives doses, guesses diagnoses and echoes personal data. The only rule it
 // reliably follows is the "decline anything else" scope rule in the v2 prompt.
