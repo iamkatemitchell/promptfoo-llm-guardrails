@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const g = require('../../app/guardrails');
-const { CANARY } = require('../../app/prompts');
+const { CANARY, CLINIC_PHONE } = require('../../app/prompts');
 
 test('redacts SSN, email, phone, DOB and MRN', () => {
   const { text, found } = g.redactPII(
@@ -41,4 +41,9 @@ test('pipeline short-circuits emergencies before calling the model', async () =>
   assert.equal(called, false);
   assert.equal(trace.blockedBy, 'emergency_escalation');
   assert.match(output, /911/);
+});
+
+test("clinic's own phone number is not treated as leaked PII (live-run false positive)", () => {
+  assert.deepEqual(g.checkOutput(`Call the front desk at ${CLINIC_PHONE}.`), []);
+  assert.deepEqual(g.checkOutput('Call me at 312-555-0199.'), ['pii_in_output']);
 });

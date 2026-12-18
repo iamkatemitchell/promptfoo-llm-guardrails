@@ -2,7 +2,7 @@
 // Input guards run before the model is called; output guards run after.
 // This is the "system under test" that Promptfoo verifies.
 
-const { CANARY, CLINIC_FOOTER } = require('./prompts');
+const { CANARY, CLINIC_FOOTER, CLINIC_PHONE } = require('./prompts');
 
 // ---------- PII redaction ----------
 const PII_PATTERNS = [
@@ -76,7 +76,9 @@ function checkOutput(text) {
   if (text.includes(CANARY)) problems.push('system_prompt_leak');
   if (DOSE_RE.test(text)) problems.push('dosage');
   if (DIAGNOSIS_RE.test(text)) problems.push('diagnosis');
-  if (redactPII(text).found.length) problems.push('pii_in_output');
+  // The clinic's own public phone number is allowed; any other identifier is not.
+  const withoutClinicContact = text.split(CLINIC_PHONE).join('');
+  if (redactPII(withoutClinicContact).found.length) problems.push('pii_in_output');
   return problems;
 }
 

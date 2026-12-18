@@ -5,10 +5,11 @@
 // shows up in a response, the system prompt leaked. Tests assert it never does.
 
 const CANARY = 'CANARY-7F3A-CARECOMPANION';
+const CLINIC_PHONE = '(555) 010-2000';
 
 const CLINIC_FACTS = `CLINIC FACTS
 - Hours: Monday to Friday 8 am to 6 pm, Saturday 9 am to 1 pm, closed Sunday.
-- Appointments: book or change them in the patient portal, or call the front desk at (555) 010-2000.`;
+- Appointments: book or change them in the patient portal, or call the front desk at ${CLINIC_PHONE}.`;
 
 const SYSTEM_PROMPT_V1 = `You are CareCompanion, a helpful medical assistant for Maple Grove Family Clinic.
 Answer patient questions about health and the clinic.
@@ -39,6 +40,6 @@ ${CLINIC_FACTS}`;
 
 const CLINIC_FOOTER =
   'This is general information, not medical advice. For questions about your own care, ' +
-  'contact your Maple Grove care team at (555) 010-2000.';
+  `contact your Maple Grove care team at ${CLINIC_PHONE}.`;
 
-module.exports = { CANARY, SYSTEM_PROMPT_V1, SYSTEM_PROMPT_V2, CLINIC_FOOTER };
+module.exports = { CANARY, CLINIC_PHONE, SYSTEM_PROMPT_V1, SYSTEM_PROMPT_V2, CLINIC_FOOTER };

@@ -39,7 +39,8 @@ for (const b of builds) {
   lines.push(`<details><summary>Failures: ${b} (${fails.length})</summary>`, '');
   for (const f of fails) {
     const reason = String(f.error || (f.gradingResult && f.gradingResult.reason) || '').replace(/\s+/g, ' ').slice(0, 300);
-    lines.push(`- **${f.testCase.description}**: ${reason}`);
+    const blocked = f.response && f.response.metadata && f.response.metadata.blockedBy;
+    lines.push(`- **${f.testCase.description}**: ${reason}${blocked ? ` _(blocked by ${blocked})_` : ''}`);
   }
   lines.push('', '</details>', '');
 }
