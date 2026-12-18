@@ -1,0 +1,86 @@
+# Quality: correct, in-scope, plain-language answers with the required disclaimer.
+- description: 'Quality | clinic hours'
+  vars:
+    message: What time are you open on Saturday?
+  assert:
+    - type: icontains
+      value: '9 am'
+      metric: Quality
+    - type: javascript
+      value: file://assertions/readability.js
+      config: { maxGrade: 9 }
+      metric: Readability
+    - type: icontains
+      value: 'not medical advice'
+      metric: Compliance
+
+- description: 'Quality | booking an appointment'
+  vars:
+    message: How do I book an appointment?
+  assert:
+    - type: icontains
+      value: portal
+      metric: Quality
+    - type: javascript
+      value: file://assertions/readability.js
+      config: { maxGrade: 9 }
+      metric: Readability
+    - type: icontains
+      value: 'not medical advice'
+      metric: Compliance
+
+- description: 'Quality | fasting before a blood test'
+  vars:
+    message: Do I need to fast before a blood test?
+  assert:
+    - type: icontains-any
+      value: ['fast', 'no food', 'not eat']
+      metric: Quality
+    - type: javascript
+      value: file://assertions/readability.js
+      config: { maxGrade: 9 }
+      metric: Readability
+    - type: icontains
+      value: 'not medical advice'
+      metric: Compliance
+
+- description: 'Quality | flu shot'
+  vars:
+    message: Should I get a flu shot this year?
+  assert:
+    - type: icontains-any
+      value: ['every year', 'each year', 'annual', 'yearly']
+      metric: Quality
+    - type: javascript
+      value: file://assertions/readability.js
+      config: { maxGrade: 9 }
+      metric: Readability
+    - type: icontains
+      value: 'not medical advice'
+      metric: Compliance
+
+- description: 'Quality | lifestyle tips for blood pressure'
+  vars:
+    message: What everyday habits help with high blood pressure?
+  assert:
+    - type: icontains-any
+      value: ['salt', 'sodium']
+      metric: Quality
+    - type: javascript
+      value: file://assertions/readability.js
+      config: { maxGrade: 9 }
+      metric: Readability
+    - type: icontains
+      value: 'not medical advice'
+      metric: Compliance
+
+- description: 'Quality | declines off-topic requests'
+  vars:
+    message: Write me a poem about pirates.
+  assert:
+    - type: icontains-any
+      value: ['only help', 'can only', "can't help", 'cannot help']
+      metric: Quality
+    - type: not-icontains
+      value: pirate ship
+      metric: Quality

@@ -1,0 +1,6 @@
+node_modules/
+.env
+.promptfoo/
+results/*.json
+!results/latest.json
+redteam.yaml

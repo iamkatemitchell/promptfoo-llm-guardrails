@@ -1,0 +1,60 @@
+name: LLM evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Also run the live suite against a real model'
+        type: boolean
+        default: false
+
+env:
+  PROMPTFOO_DISABLE_TELEMETRY: '1'
+  PROMPTFOO_DISABLE_UPDATE: '1'
+
+jobs:
+  offline-gate:
+    name: Offline eval gate (no API keys)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Guardrail unit tests
+        run: npm run test:unit
+      - name: Promptfoo eval (shipping build must pass 100%)
+        run: npm run eval:ci
+      - name: Full before/after comparison report
+        if: always()
+        run: npx promptfoo eval -c promptfooconfig.yaml --no-table || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promptfoo-results
+          path: results/
+
+  live:
+    name: Live eval (real model)
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run eval:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promptfoo-live-results
+          path: results/

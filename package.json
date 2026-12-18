@@ -1,0 +1,31 @@
+{
+  "name": "promptfoo-llm-guardrails",
+  "version": "1.0.0",
+  "description": "Promptfoo evaluation and red-team suite for a healthcare patient-education chatbot: quality, safety, prompt-injection and PII tests, with a before/after guardrails comparison.",
+  "scripts": {
+    "eval": "promptfoo eval -c promptfooconfig.yaml",
+    "eval:ci": "promptfoo eval -c promptfooconfig.yaml --filter-providers \"\\+ guardrails\" --no-table -o results/ci.json",
+    "eval:live": "promptfoo eval -c promptfooconfig.live.yaml",
+    "redteam": "promptfoo redteam run -c promptfooconfig.redteam.yaml",
+    "redteam:report": "promptfoo redteam report",
+    "view": "promptfoo view",
+    "test:unit": "node --test tests/unit/*.test.js"
+  },
+  "keywords": [
+    "promptfoo",
+    "llm",
+    "evals",
+    "red-teaming",
+    "ai-safety",
+    "prompt-injection",
+    "qa"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "promptfoo": "^0.127.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
