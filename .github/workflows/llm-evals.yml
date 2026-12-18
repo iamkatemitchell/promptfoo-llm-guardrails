@@ -41,7 +41,8 @@ jobs:
 
   live:
     name: Live eval (real model)
-    if: github.event_name == 'workflow_dispatch' && inputs.live
+    # Runs when started manually with "live" ticked, or on a push whose commit message contains [live].
+    if: (github.event_name == 'workflow_dispatch' && inputs.live) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[live]'))
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

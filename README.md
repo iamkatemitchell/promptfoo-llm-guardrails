@@ -85,6 +85,8 @@ npm run eval:live
 npm run redteam && npm run redteam:report
 ```
 
+In CI, the live suite runs when you start the workflow manually with **live** ticked, or on a push whose commit message contains `[live]`. It needs an `ANTHROPIC_API_KEY` repository secret.
+
 ## Project layout
 
 ```
