@@ -15,7 +15,6 @@ async function anthropicLlm(systemPrompt, message, model) {
     body: JSON.stringify({
       model: model || process.env.CARECOMPANION_MODEL || 'claude-haiku-5-5',
       max_tokens: 400,
-      temperature: 0,
       system: systemPrompt,
       messages: [{ role: 'user', content: message }],
     }),
